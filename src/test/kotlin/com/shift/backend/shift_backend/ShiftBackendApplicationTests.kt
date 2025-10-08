@@ -101,12 +101,14 @@ class ShiftBackendApplicationTests {
             jsonPath("$.registrationDate").value(newSeller.registrationDate.format(dateFormatter))
         )
 
-        // incorrect seller update
+        // incorrect seller update by wrong id
         mockMvc.perform(
             put("/api/sellers/10").contentType(MediaType.APPLICATION_JSON).content(newSellerSerialized)
         ).andExpect(status().isNotFound)
 
-        // TODO: invalid transaction and seller update
+        mockMvc.perform(
+            put("/api/sellers/1").contentType(MediaType.APPLICATION_JSON).content("{\"something\": \"something\"}")
+        ).andExpect(status().isBadRequest)
     }
 
     @Test
@@ -149,6 +151,12 @@ class ShiftBackendApplicationTests {
             post("/api/sellers/").contentType(MediaType.APPLICATION_JSON).content(newSellerSerialized)
         ).andExpect(status().isCreated)
 
+        // incorrect seller creation
+        mockMvc.perform(
+            post("/api/sellers/").contentType(MediaType.APPLICATION_JSON).content("{\"something\": \"something\"}")
+        ).andExpect(status().isBadRequest)
+
+
         val newTransaction = Transaction(
             seller = newSeller,
             amount = 1423.2342,
@@ -162,7 +170,10 @@ class ShiftBackendApplicationTests {
             post("/api/transactions/").contentType(MediaType.APPLICATION_JSON).content(newTransactionSerialized)
         ).andExpect(status().isCreated)
 
-        // TODO: invalid transaction and seller creation
+        // incorrect transaction creation
+        mockMvc.perform(
+            post("/api/transactions/").contentType(MediaType.APPLICATION_JSON).content("{\"something\": \"something\"}")
+        ).andExpect(status().isBadRequest)
     }
 
     @Test
@@ -225,9 +236,7 @@ class ShiftBackendApplicationTests {
         val from = LocalDateTime.of(2025, 1, 1, 12, 45).format(dateFormatter)
         val to = LocalDateTime.of(2026, 1, 1, 12, 45).format(dateFormatter)
         mockMvc.perform(
-            get("/api/sellers/top/custom")
-                .param("from", from)
-                .param("to", to)
+            get("/api/sellers/top/custom").param("from", from).param("to", to)
         ).andExpectAll(
             status().isOk,
             jsonPath("$.name").value("Sergey Sergeev"),
@@ -239,9 +248,7 @@ class ShiftBackendApplicationTests {
 
         // incorrect top seller for custom period
         mockMvc.perform(
-            get("/api/sellers/top/custom")
-                .param("from", to)
-                .param("to", from)
+            get("/api/sellers/top/custom").param("from", to).param("to", from)
         ).andExpect(status().isBadRequest)
 
         // top seller by day (period value by default so no need to set param)
@@ -259,8 +266,7 @@ class ShiftBackendApplicationTests {
     fun `test sellers with transactions sum less than for period`() {
         // correct transactions summary by month
         mockMvc.perform(
-            get("/api/sellers/transactions-summary")
-                .param("maxSum", 2000.toString())
+            get("/api/sellers/transactions-summary").param("maxSum", 2000.toString())
                 .param("period", PeriodType.MONTH.toString())
         ).andExpectAll(
             status().isOk,
@@ -273,9 +279,7 @@ class ShiftBackendApplicationTests {
         val from = LocalDateTime.of(2025, 9, 7, 12, 45).format(dateFormatter)
         val to = LocalDateTime.of(2026, 1, 1, 12, 45).format(dateFormatter)
         mockMvc.perform(
-            get("/api/sellers/transactions-summary/custom")
-                .param("maxSum", 501.toString())
-                .param("from", from)
+            get("/api/sellers/transactions-summary/custom").param("maxSum", 501.toString()).param("from", from)
                 .param("to", to)
         ).andExpectAll(
             status().isOk,
@@ -286,9 +290,7 @@ class ShiftBackendApplicationTests {
 
         // incorrect transactions summary by month for custom period
         mockMvc.perform(
-            get("/api/sellers/transactions-summary/custom")
-                .param("maxSum", 501.toString())
-                .param("from", to)
+            get("/api/sellers/transactions-summary/custom").param("maxSum", 501.toString()).param("from", to)
                 .param("to", from)
         ).andExpectAll(
             status().isBadRequest
