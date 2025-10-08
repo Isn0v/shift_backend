@@ -192,6 +192,11 @@ class ShiftBackendApplicationTests {
         mockMvc.perform(
             get("/api/transactions/seller/10")
         ).andExpect(status().isNotFound)
+
+        // incorrect getting of seller transactions
+        mockMvc.perform(
+            get("/api/transactions/seller/11")
+        ).andExpectAll(status().isNotFound)
     }
 
     @Test
