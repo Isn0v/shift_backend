@@ -1,8 +1,8 @@
 package com.shift.backend.shift_backend.rest.controllers
 
-import com.shift.backend.shift_backend.SellerTransactionService
+import com.shift.backend.shift_backend.rest.SellerTransactionService
 import com.shift.backend.shift_backend.database.PeriodType
-import com.shift.backend.shift_backend.rest.SellerDTO
+import com.shift.backend.shift_backend.rest.data.SellerDTO
 import jakarta.validation.Valid
 import jakarta.validation.constraints.Positive
 import org.springframework.web.bind.annotation.*

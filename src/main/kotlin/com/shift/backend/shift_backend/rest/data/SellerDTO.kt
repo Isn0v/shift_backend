@@ -1,4 +1,4 @@
-package com.shift.backend.shift_backend.rest
+package com.shift.backend.shift_backend.rest.data
 
 import com.shift.backend.shift_backend.database.entities.Seller
 import jakarta.validation.constraints.Email

@@ -1,10 +1,10 @@
-package com.shift.backend.shift_backend
+package com.shift.backend.shift_backend.rest
 
 import com.shift.backend.shift_backend.database.PeriodType
 import com.shift.backend.shift_backend.database.repositories.SellerRepository
 import com.shift.backend.shift_backend.database.repositories.TransactionRepository
-import com.shift.backend.shift_backend.rest.SellerDTO
-import com.shift.backend.shift_backend.rest.TransactionDTO
+import com.shift.backend.shift_backend.rest.data.SellerDTO
+import com.shift.backend.shift_backend.rest.data.TransactionDTO
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.stereotype.Service
