@@ -1,0 +1,57 @@
+package com.shift.backend.shift_backend.rest
+
+import org.springframework.http.HttpStatus
+import org.springframework.http.ResponseEntity
+import org.springframework.web.bind.MethodArgumentNotValidException
+import org.springframework.web.bind.MissingServletRequestParameterException
+import org.springframework.web.bind.annotation.ExceptionHandler
+import org.springframework.web.bind.annotation.RestControllerAdvice
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException
+import org.springframework.web.server.ResponseStatusException
+import java.time.Instant
+
+@RestControllerAdvice
+class GlobalExceptionHandler {
+
+    data class ErrorResponse(
+        val error: String,
+        val message: String,
+        val status: Int,
+        val timestamp: Long = Instant.now().toEpochMilli()
+    )
+
+    @ExceptionHandler(ResponseStatusException::class)
+    fun handleResponseStatusException(ex: ResponseStatusException): ResponseEntity<ErrorResponse> {
+        val errorResponse = ErrorResponse(
+            error = ex.reason.toString(),
+            message = ex.message,
+            status = ex.statusCode.value()
+        )
+        return ResponseEntity.status(ex.statusCode).body(errorResponse)
+    }
+
+    @ExceptionHandler(
+        MethodArgumentTypeMismatchException::class,
+        MethodArgumentNotValidException::class,
+        MissingServletRequestParameterException::class
+    )
+    fun handleMethodArgumentError(ex: MethodArgumentTypeMismatchException): ResponseEntity<ErrorResponse> {
+        val errorResponse = ErrorResponse(
+            error = "Bad Request (Argument error)",
+            message = ex.message,
+            status = HttpStatus.BAD_REQUEST.value()
+        )
+        return ResponseEntity.badRequest().body(errorResponse)
+    }
+
+    @ExceptionHandler(Exception::class)
+    fun handleGeneralException(ex: Exception): ResponseEntity<ErrorResponse> {
+        val errorResponse = ErrorResponse(
+            error = "Internal Server Error",
+            message = "An unexpected error occurred. Please contact support.",
+            status = HttpStatus.INTERNAL_SERVER_ERROR.value()
+        )
+        return ResponseEntity(errorResponse, HttpStatus.INTERNAL_SERVER_ERROR)
+    }
+}
+
