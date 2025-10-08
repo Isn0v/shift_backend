@@ -20,9 +20,6 @@ class SellerTransactionService(
 
     @Transactional(readOnly = true)
     fun findTransactionsBySellerId(sellerId: Long): ResponseEntity<List<TransactionDTO>> {
-        if (!sellerRepository.existsById(sellerId)) {
-            throw ResponseStatusException(HttpStatus.NOT_FOUND, "Seller with id=$sellerId not found")
-        }
         val transactions = sellerRepository.findById(sellerId).orElseThrow {
             ResponseStatusException(
                 HttpStatus.NOT_FOUND,
