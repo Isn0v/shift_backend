@@ -7,6 +7,4 @@ import org.springframework.stereotype.Repository
 @Repository
 interface TransactionRepository : JpaRepository<Transaction, Long> {
 //  TODO  interface TransactionRepository : JpaRepository<Transaction, Long>, RevisionRepository<Transaction, Long, Long> {
-
-    fun findBySellerId(sellerId: Long): List<Transaction>
 }

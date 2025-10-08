@@ -1,44 +1,54 @@
 package com.shift.backend.shift_backend
 
 import com.shift.backend.shift_backend.database.PeriodType
-import com.shift.backend.shift_backend.rest.SellerDTO
-import com.shift.backend.shift_backend.database.entities.Transaction
 import com.shift.backend.shift_backend.database.repositories.SellerRepository
 import com.shift.backend.shift_backend.database.repositories.TransactionRepository
+import com.shift.backend.shift_backend.rest.SellerDTO
 import com.shift.backend.shift_backend.rest.TransactionDTO
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.stereotype.Service
+import org.springframework.transaction.annotation.Transactional
 import org.springframework.web.server.ResponseStatusException
 import java.net.URI
 import java.time.LocalDateTime
 
 @Service
 class SellerTransactionService(
-    private val transactionRepository: TransactionRepository,
-    private val sellerRepository: SellerRepository
+    private val transactionRepository: TransactionRepository, private val sellerRepository: SellerRepository
 ) {
+
+    @Transactional(readOnly = true)
     fun findTransactionsBySellerId(sellerId: Long): ResponseEntity<List<TransactionDTO>> {
         if (!sellerRepository.existsById(sellerId)) {
             throw ResponseStatusException(HttpStatus.NOT_FOUND, "Seller with id=$sellerId not found")
         }
-        val transactions = transactionRepository.findBySellerId(sellerId)
+        val transactions = sellerRepository.findById(sellerId).orElseThrow {
+            ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "Seller with id=$sellerId is not found"
+            )
+        }.transactions!!
+
         val transactionsDTO = transactions.map { transaction -> TransactionDTO.fromTransaction(transaction) }
         return ResponseEntity.ok(transactionsDTO)
     }
 
+    @Transactional(readOnly = true)
     fun findAllSellers(): ResponseEntity<List<SellerDTO>> {
         val sellers = sellerRepository.findAll()
         val sellersDTO = sellers.map { seller -> SellerDTO.fromSeller(seller) }
         return ResponseEntity.ok(sellersDTO)
     }
 
+    @Transactional(readOnly = true)
     fun findAllTransactions(): ResponseEntity<List<TransactionDTO>> {
         val transactions = transactionRepository.findAll()
         val transactionsDTO = transactions.map { transaction -> TransactionDTO.fromTransaction(transaction) }
         return ResponseEntity.ok(transactionsDTO)
     }
 
+    @Transactional(readOnly = true)
     fun findSellerById(id: Long): ResponseEntity<SellerDTO> {
         val sellerEntity = sellerRepository.findById(id)
             .orElseThrow { ResponseStatusException(HttpStatus.NOT_FOUND, "Seller with id=$id is not found") }
@@ -46,6 +56,7 @@ class SellerTransactionService(
         return ResponseEntity.ok(SellerDTO.fromSeller(sellerEntity))
     }
 
+    @Transactional(readOnly = true)
     fun findTransactionById(id: Long): ResponseEntity<TransactionDTO> {
         val transactionEntity = transactionRepository.findById(id)
             .orElseThrow { ResponseStatusException(HttpStatus.NOT_FOUND, "Transaction with id=$id not found") }
@@ -109,9 +120,7 @@ class SellerTransactionService(
     }
 
     fun findSellersByTransactionSumLessThanForCustomPeriod(
-        from: LocalDateTime,
-        to: LocalDateTime,
-        maxSum: Long
+        from: LocalDateTime, to: LocalDateTime, maxSum: Long
     ): ResponseEntity<List<SellerDTO>> {
         // from >= to
         if (from.isAfter(to) or from.isEqual(to)) {
@@ -124,8 +133,7 @@ class SellerTransactionService(
     }
 
     fun findSellersByTransactionSumLessThanForPeriod(
-        periodType: PeriodType,
-        maxSum: Long
+        periodType: PeriodType, maxSum: Long
     ): ResponseEntity<List<SellerDTO>> {
         val (from, to) = periodType.getDateInterval()
         return findSellersByTransactionSumLessThanForCustomPeriod(from, to, maxSum)

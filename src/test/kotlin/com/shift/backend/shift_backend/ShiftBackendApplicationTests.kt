@@ -68,7 +68,6 @@ class ShiftBackendApplicationTests {
         // correct find by id for transactions
         mockMvc.perform(get("/api/transactions/1")).andExpectAll(
             status().isOk(),
-            jsonPath("$.seller.id").value(1),
             jsonPath("$.amount").value(1000),
             jsonPath("$.paymentType").value(PaymentType.CASH.toString()),
             jsonPath("$.transactionDate").value(

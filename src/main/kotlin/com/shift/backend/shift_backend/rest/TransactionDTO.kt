@@ -1,7 +1,6 @@
 package com.shift.backend.shift_backend.rest
 
 import com.shift.backend.shift_backend.database.PaymentType
-import com.shift.backend.shift_backend.database.entities.Seller
 import com.shift.backend.shift_backend.database.entities.Transaction
 import jakarta.validation.constraints.NotNull
 import jakarta.validation.constraints.Positive
@@ -9,7 +8,7 @@ import java.time.LocalDateTime
 
 data class TransactionDTO(
     @field:NotNull(message = "Transaction must have a relation with seller")
-    val seller: Seller? = null,
+    val seller: SellerDTO? = null,
 
     @field:Positive(message = "Transaction amount must be positive")
     val amount: Double = 0.0,
@@ -22,14 +21,14 @@ data class TransactionDTO(
 ) {
     companion object {
         fun fromTransaction(transaction: Transaction) = TransactionDTO(
-            seller = transaction.seller,
+            seller = SellerDTO.fromSeller(transaction.seller!!),
             amount = transaction.amount,
             paymentType = transaction.paymentType,
             transactionDate = transaction.transactionDate
         )
 
         fun toTransaction(transactionDTO: TransactionDTO) = Transaction(
-            seller = transactionDTO.seller,
+            seller = SellerDTO.toSeller(transactionDTO.seller!!),
             amount = transactionDTO.amount,
             paymentType = transactionDTO.paymentType,
             transactionDate = transactionDTO.transactionDate

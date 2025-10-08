@@ -21,7 +21,10 @@ data class Seller(
 
     // we allow to set future dates, which means registrationDate >= date.now()
     @field:NotNull(message = "Seller registration date must be set")
-    val registrationDate: LocalDateTime = LocalDateTime.now()
+    val registrationDate: LocalDateTime = LocalDateTime.now(),
+
+    @OneToMany(mappedBy = "seller", cascade = [CascadeType.ALL], fetch = FetchType.LAZY)
+    val transactions: List<Transaction>? = null
 )
 
 

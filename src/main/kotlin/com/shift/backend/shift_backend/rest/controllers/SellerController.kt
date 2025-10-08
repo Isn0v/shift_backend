@@ -17,7 +17,7 @@ class SellerController(val sellerTransactionService: SellerTransactionService) {
     fun getAll() = sellerTransactionService.findAllSellers()
 
     @GetMapping("/{id}")
-    fun getById(@PathVariable id: Long) = sellerTransactionService.getSellerById(id)
+    fun getById(@PathVariable id: Long) = sellerTransactionService.findSellerById(id)
 
     @PostMapping("/")
     fun create(@Valid @RequestBody sellerDTO: SellerDTO) = sellerTransactionService.createSeller(sellerDTO)
