@@ -1,5 +1,6 @@
 package com.shift.backend.shift_backend.rest
 
+import jakarta.validation.ConstraintViolationException
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.MethodArgumentNotValidException
@@ -33,12 +34,13 @@ class GlobalExceptionHandler {
     @ExceptionHandler(
         MethodArgumentTypeMismatchException::class,
         MethodArgumentNotValidException::class,
-        MissingServletRequestParameterException::class
+        MissingServletRequestParameterException::class,
+        ConstraintViolationException::class
     )
-    fun handleMethodArgumentError(ex: MethodArgumentTypeMismatchException): ResponseEntity<ErrorResponse> {
+    fun handleMethodArgumentError(ex: Exception): ResponseEntity<ErrorResponse> {
         val errorResponse = ErrorResponse(
             error = "Bad Request (Argument error)",
-            message = ex.message,
+            message = ex.message ?: "Unrecognized error",
             status = HttpStatus.BAD_REQUEST.value()
         )
         return ResponseEntity.badRequest().body(errorResponse)
