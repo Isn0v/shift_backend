@@ -9,7 +9,6 @@ import java.time.LocalDateTime
 data class TransactionDTO(
     val id: Long? = null,
 
-    @field:NotNull(message = "Transaction must have a relation with seller")
     val seller: SellerDTO? = null,
 
     @field:Positive(message = "Transaction amount must be positive")
