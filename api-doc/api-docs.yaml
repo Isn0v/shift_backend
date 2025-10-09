@@ -1,0 +1,362 @@
+openapi: 3.1.0
+info:
+  title: OpenAPI definition
+  version: v0
+servers:
+- url: http://localhost:8080
+  description: Generated server url
+paths:
+  /api/sellers/{id}:
+    get:
+      tags:
+      - seller
+      summary: Seller by id
+      description: Get seller by specified id
+      operationId: getById
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/SellerDTO"
+    put:
+      tags:
+      - seller
+      summary: Update seller
+      operationId: update
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SellerDTO"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/SellerDTO"
+    delete:
+      tags:
+      - seller
+      summary: Delete seller
+      description: Delete seller. By deletion of the seller all transactions related
+        to him will also be deleted
+      operationId: delete
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/SellerDTO"
+  /api/transactions/:
+    get:
+      tags:
+      - transaction
+      summary: List of transactions
+      description: Get list of all transactions
+      operationId: findAll
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TransactionDTO"
+    post:
+      tags:
+      - transaction
+      summary: 'Create transaction '
+      description: "Creates transaction. To refer to existed seller, seller.id must\
+        \ be specified and other SellerDTO fields will be ignored, otherwise specify\
+        \ all SellerDTO fields without seller.id to create new seller"
+      operationId: create
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TransactionDTO"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /api/sellers/:
+    get:
+      tags:
+      - seller
+      summary: List of sellers
+      description: Get list of all sellers
+      operationId: getAll
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SellerDTO"
+    post:
+      tags:
+      - seller
+      summary: Create seller
+      operationId: create_1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SellerDTO"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /api/transactions/{id}:
+    get:
+      tags:
+      - transaction
+      summary: Transaction by id
+      description: Get transaction by specified id
+      operationId: findById
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/TransactionDTO"
+  /api/transactions/seller/{id}:
+    get:
+      tags:
+      - transaction
+      - seller
+      summary: Seller transactions
+      description: Get transactions of seller by specified seller id
+      operationId: findBySellerId
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TransactionDTO"
+  /api/sellers/transactions-summary:
+    get:
+      tags:
+      - seller
+      summary: Transaction summary of sellers for specified period
+      description: Get the list of sellers with overall transaction amount within
+        specified period not much than maxSize
+      operationId: findSellersByTransactionSumLessThanForPeriod
+      parameters:
+      - name: period
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - DAY
+          - MONTH
+          - QUARTER
+          - YEAR
+      - name: maxSum
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+          exclusiveMinimum: 0
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SellerDTO"
+  /api/sellers/transactions-summary/custom:
+    get:
+      tags:
+      - seller
+      summary: Transaction summary of sellers for custom period
+      description: Get the list of sellers with overall transaction amount within
+        custom period not much than maxSize
+      operationId: findSellersByTransactionSumLessThanForCustomPeriod
+      parameters:
+      - name: from
+        in: query
+        required: true
+        schema:
+          type: string
+          format: date-time
+      - name: to
+        in: query
+        required: true
+        schema:
+          type: string
+          format: date-time
+      - name: maxSum
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+          exclusiveMinimum: 0
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SellerDTO"
+  /api/sellers/top:
+    get:
+      tags:
+      - seller
+      summary: Top seller for specified period
+      description: Get the seller with the highest amount of transactions within specified
+        time period
+      operationId: findTopSellerForPeriod
+      parameters:
+      - name: period
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - DAY
+          - MONTH
+          - QUARTER
+          - YEAR
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/SellerDTO"
+  /api/sellers/top/custom:
+    get:
+      tags:
+      - seller
+      summary: Top seller for custom period
+      description: Get the seller with the highest amount of transactions within custom
+        time period
+      operationId: findTopSellerForCustomPeriod
+      parameters:
+      - name: from
+        in: query
+        required: true
+        schema:
+          type: string
+          format: date-time
+      - name: to
+        in: query
+        required: true
+        schema:
+          type: string
+          format: date-time
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/SellerDTO"
+components:
+  schemas:
+    SellerDTO:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+          minLength: 1
+        contactInfo:
+          type: string
+          format: email
+        registrationDate:
+          type: string
+          format: date-time
+      required:
+      - contactInfo
+      - name
+      - registrationDate
+    TransactionDTO:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        seller:
+          $ref: "#/components/schemas/SellerDTO"
+        amount:
+          type: number
+          format: double
+        paymentType:
+          type: string
+          enum:
+          - CASH
+          - CARD
+          - TRANSFER
+        transactionDate:
+          type: string
+          format: date-time
+      required:
+      - amount
+      - paymentType
+      - transactionDate
