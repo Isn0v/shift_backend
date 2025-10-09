@@ -130,6 +130,11 @@ class ShiftBackendApplicationTests {
             get("/api/sellers/1")
         ).andExpect(status().isNotFound)
 
+        // also check that transactions of this seller are also deleted
+        mockMvc.perform(
+            get("/api/transactions/1")
+        ).andExpect(status().isNotFound)
+
         // incorrect deletion
         mockMvc.perform(
             delete("/api/sellers/10")
