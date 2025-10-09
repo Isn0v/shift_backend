@@ -3,6 +3,7 @@ package com.shift.backend.shift_backend.rest.controllers
 import com.shift.backend.shift_backend.rest.SellerTransactionService
 import com.shift.backend.shift_backend.database.PeriodType
 import com.shift.backend.shift_backend.rest.data.SellerDTO
+import io.swagger.v3.oas.annotations.Operation
 import jakarta.validation.Valid
 import jakarta.validation.constraints.Positive
 import org.springframework.web.bind.annotation.*
@@ -10,7 +11,7 @@ import java.time.LocalDateTime
 
 
 @RestController
-@RequestMapping("/sellers")
+@RequestMapping("/api/sellers")
 class SellerController(val sellerTransactionService: SellerTransactionService) {
 
     @GetMapping("/")

@@ -6,7 +6,7 @@ import jakarta.validation.Valid
 import org.springframework.web.bind.annotation.*
 
 @RestController
-@RequestMapping("/transactions")
+@RequestMapping("/api/transactions")
 class TransactionController(
     final val sellerTransactionService: SellerTransactionService
 ) {
