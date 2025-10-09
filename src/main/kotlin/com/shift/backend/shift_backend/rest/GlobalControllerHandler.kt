@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.RestControllerAdvice
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException
 import org.springframework.web.server.ResponseStatusException
+import org.springframework.web.servlet.NoHandlerFoundException
 import java.time.Instant
 
 @RestControllerAdvice
@@ -20,6 +21,16 @@ class GlobalExceptionHandler {
         val status: Int,
         val timestamp: Long = Instant.now().toEpochMilli()
     )
+
+    @ExceptionHandler(NoHandlerFoundException::class)
+    fun handleNoHandlerFound(ex: NoHandlerFoundException): ResponseEntity<ErrorResponse> {
+        val errorResponse = ErrorResponse(
+            error = "Page Not Found",
+            message = ex.message ?: "Can't find handler for current api endpoint",
+            status = ex.statusCode.value()
+        )
+        return ResponseEntity(errorResponse, HttpStatus.NOT_FOUND)
+    }
 
     @ExceptionHandler(ResponseStatusException::class)
     fun handleResponseStatusException(ex: ResponseStatusException): ResponseEntity<ErrorResponse> {
