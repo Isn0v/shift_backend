@@ -22,8 +22,7 @@ class SellerTransactionService(
     fun findTransactionsBySellerId(sellerId: Long): ResponseEntity<List<TransactionDTO>> {
         val transactions = sellerRepository.findById(sellerId).orElseThrow {
             ResponseStatusException(
-                HttpStatus.NOT_FOUND,
-                "Seller with id=$sellerId is not found"
+                HttpStatus.NOT_FOUND, "Seller with id=$sellerId is not found"
             )
         }.transactions!!
 
@@ -69,7 +68,26 @@ class SellerTransactionService(
     }
 
     fun createTransaction(transactionDTO: TransactionDTO): ResponseEntity<Any> {
-        val transaction = TransactionDTO.toTransaction(transactionDTO)
+        var newTransactionDTO = transactionDTO
+        // TODO add test for this
+        // resolve seller in transaction by seller id
+        if (transactionDTO.seller?.id != null) {
+            val seller = sellerRepository.findById(transactionDTO.seller.id).orElseThrow {
+                ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Seller with id=${transactionDTO.seller.id} not found. Create transaction with all seller fields without setting seller.id"
+                )
+            }
+            newTransactionDTO = TransactionDTO(
+                id = newTransactionDTO.id,
+                seller = SellerDTO.fromSeller(seller),
+                amount = newTransactionDTO.amount,
+                paymentType = newTransactionDTO.paymentType,
+                transactionDate = newTransactionDTO.transactionDate
+            )
+        }
+
+        val transaction = TransactionDTO.toTransaction(newTransactionDTO)
         transactionRepository.save(transaction)
         val transactionUri = URI("/api/transactions/${transaction.id}")
         return ResponseEntity.created(transactionUri).build()

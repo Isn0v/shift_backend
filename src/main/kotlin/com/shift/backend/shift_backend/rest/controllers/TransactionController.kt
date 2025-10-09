@@ -27,7 +27,9 @@ class TransactionController(
     // TODO user can specify only seller.id without entire seller request body (fix logic or structure of TransactionDTO)
     @Operation(
         summary = "Create transaction ",
-        description = "Creates transaction. To refer to existed seller, all SellerDTO fields must be specified correctly, otherwise new seller will be created",
+        description = "Creates transaction. To refer to existed seller, " +
+                "seller.id must be specified and other SellerDTO fields will be ignored, " +
+                "otherwise specify all SellerDTO fields without seller.id to create new seller",
         tags = ["transaction"]
     )
     fun create(@Valid @RequestBody transactionDTO: TransactionDTO) =
