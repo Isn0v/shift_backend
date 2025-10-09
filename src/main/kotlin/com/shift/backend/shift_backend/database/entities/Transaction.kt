@@ -4,8 +4,6 @@ import com.shift.backend.shift_backend.database.PaymentType
 import jakarta.persistence.*
 import jakarta.validation.constraints.NotNull
 import jakarta.validation.constraints.Positive
-import org.hibernate.annotations.NotFound
-import org.hibernate.annotations.NotFoundAction
 import java.time.LocalDateTime
 
 @Entity(name = "transaction")
@@ -15,11 +13,10 @@ data class Transaction(
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     val id: Long? = null,
 
-    @ManyToOne(cascade = [CascadeType.ALL]) // we save all sellers related to this transaction before saving the transaction
+    @ManyToOne(cascade = [CascadeType.PERSIST]) // we save all sellers related to this transaction before saving the transaction
     @JoinColumn(
         name = "seller_id"
     )
-    @NotFound(action = NotFoundAction.IGNORE)
     @field:NotNull(message = "Transaction must have a relation with seller")
     val seller: Seller? = null,
 
