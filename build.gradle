@@ -9,6 +9,11 @@ group = 'com.shift.backend'
 version = '0.0.1-SNAPSHOT'
 description = 'Project for Spring Boot'
 
+bootJar {
+    archiveFileName = "isnov-backend.jar"
+    destinationDirectory = file(".")
+}
+
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(21)

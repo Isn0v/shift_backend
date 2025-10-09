@@ -20,7 +20,7 @@ REST API Back-End сервер для обработки запросов, на�
 
 ### 🛠️ Локально
 
-> Требуется OpenJDK не ниже 21 и установленный Gradle сборщик, если хотите запустить локально)
+> Требуется OpenJDK не ниже 21 и установленный Gradle сборщик
 
 Сначала запускаем PostgreSQL Docker container:
 
@@ -37,11 +37,11 @@ REST API Back-End сервер для обработки запросов, на�
 
 > Важно, чтобы все переменные среды оставались такими же, как указано в мануале, иначе надо перенастраивать их вручную как в самом запуске PostgreSQL, так и в конфигурации Spring, а именно здесь: [application.properties](src/main/resources/application.properties), [application-prod.properties](src/main/resources/application-prod.properties)
 
-Далее из репозитория собираем в независимый `Jar` файл и запускаем:
+Далее из репозитория собираем (или скачиваем из релиза) в независимый `Jar` файл и запускаем:
 
 ```bash
     ./gradlew bootJar
-    java -jar ./build/libs/shift_backend-0.0.1-SNAPSHOT.jar
+    java -jar isnov-backend.jar
 ```
 
 Или же просто запускаем одновременно со сборкой:
