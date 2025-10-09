@@ -13,7 +13,7 @@ import java.time.LocalDateTime
 //@Audited
 data class Transaction(
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
-    val id: Long = 0,
+    val id: Long? = null,
 
     @ManyToOne(cascade = [CascadeType.ALL]) // we save all sellers related to this transaction before saving the transaction
     @JoinColumn(

@@ -11,7 +11,7 @@ import java.time.LocalDateTime
 //@Audited
 data class Seller(
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
-    val id: Long = 0,
+    val id: Long? = null,
 
     @field:NotBlank(message = "Name must not be blank")
     val name: String = "",

@@ -7,6 +7,8 @@ import jakarta.validation.constraints.Positive
 import java.time.LocalDateTime
 
 data class TransactionDTO(
+    val id: Long? = null,
+
     @field:NotNull(message = "Transaction must have a relation with seller")
     val seller: SellerDTO? = null,
 
@@ -21,6 +23,7 @@ data class TransactionDTO(
 ) {
     companion object {
         fun fromTransaction(transaction: Transaction) = TransactionDTO(
+            id = transaction.id,
             seller = SellerDTO.fromSeller(transaction.seller!!),
             amount = transaction.amount,
             paymentType = transaction.paymentType,
@@ -28,6 +31,7 @@ data class TransactionDTO(
         )
 
         fun toTransaction(transactionDTO: TransactionDTO) = Transaction(
+            id = transactionDTO.id,
             seller = SellerDTO.toSeller(transactionDTO.seller!!),
             amount = transactionDTO.amount,
             paymentType = transactionDTO.paymentType,
