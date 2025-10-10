@@ -97,4 +97,16 @@ class SellerController(val sellerTransactionService: SellerTransactionService) {
     fun findSellersByTransactionSumLessThanForCustomPeriod(
         @RequestParam from: LocalDateTime, @RequestParam to: LocalDateTime, @RequestParam @Positive maxSum: Long
     ) = sellerTransactionService.findSellersByTransactionSumLessThanForCustomPeriod(from, to, maxSum)
+
+    @GetMapping("/{id}/best-transaction-period")
+    @Operation(
+        summary = "Get the best transaction Periods for Seller",
+        description = "Get the best periods for Seller specified by id where his number of transactions reaches the highest amount. " +
+                "Works with only PeriodType enum values",
+        tags = ["seller"]
+    )
+    fun findBestTransactionPeriodsForSellerById(
+        @PathVariable id: Long,
+        @RequestParam period: PeriodType = PeriodType.DAY
+    ) = sellerTransactionService.findBestTransactionPeriodsForSellerById(id, period)
 }

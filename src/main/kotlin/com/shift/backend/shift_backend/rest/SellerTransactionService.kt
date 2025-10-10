@@ -4,6 +4,7 @@ import com.shift.backend.shift_backend.database.PeriodType
 import com.shift.backend.shift_backend.database.entities.Seller
 import com.shift.backend.shift_backend.database.repositories.SellerRepository
 import com.shift.backend.shift_backend.database.repositories.TransactionRepository
+import com.shift.backend.shift_backend.findBestPeriods
 import com.shift.backend.shift_backend.rest.data.SellerDTO
 import com.shift.backend.shift_backend.rest.data.TransactionDTO
 import org.springframework.http.HttpStatus
@@ -107,6 +108,7 @@ class SellerTransactionService(
         return ResponseEntity.ok(SellerDTO.fromSeller(seller))
     }
 
+    @Transactional(readOnly = true)
     fun findTopSellerForCustomPeriod(from: LocalDateTime, to: LocalDateTime): ResponseEntity<SellerDTO> {
         // from >= to
         if (from.isAfter(to) or from.isEqual(to)) {
@@ -126,6 +128,7 @@ class SellerTransactionService(
         return findTopSellerForCustomPeriod(from, to)
     }
 
+    @Transactional(readOnly = true)
     fun findSellersByTransactionSumLessThanForCustomPeriod(
         from: LocalDateTime, to: LocalDateTime, maxSum: Long
     ): ResponseEntity<List<SellerDTO>> {
@@ -144,5 +147,20 @@ class SellerTransactionService(
     ): ResponseEntity<List<SellerDTO>> {
         val (from, to) = periodType.getDateInterval()
         return findSellersByTransactionSumLessThanForCustomPeriod(from, to, maxSum)
+    }
+
+    @Transactional(readOnly = true)
+    fun findBestTransactionPeriodsForSellerById(
+        sellerId: Long,
+        periodType: PeriodType
+    ): ResponseEntity<List<Pair<LocalDateTime, LocalDateTime>>> {
+        val orderedTransactions = sellerRepository.findTransactionsBySellerIdOrdered(sellerId)
+        if (orderedTransactions.isEmpty()) {
+            return ResponseEntity(HttpStatus.NO_CONTENT)
+        }
+        val transactionDates = orderedTransactions.map { it.transactionDate!! }
+
+        val bestPeriods = findBestPeriods(transactionDates, periodType)
+        return ResponseEntity.ok(bestPeriods)
     }
 }
