@@ -5,7 +5,8 @@ import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import com.shift.backend.shift_backend.database.PaymentType
 import com.shift.backend.shift_backend.database.PeriodType
 import com.shift.backend.shift_backend.database.entities.Seller
-import com.shift.backend.shift_backend.database.entities.Transaction
+import com.shift.backend.shift_backend.rest.data.SellerDTO
+import com.shift.backend.shift_backend.rest.data.TransactionDTO
 import org.hamcrest.Matchers.hasSize
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
@@ -98,7 +99,7 @@ class ShiftBackendApplicationTests {
             status().isOk(),
             jsonPath("$.name").value(newSeller.name),
             jsonPath("$.contactInfo").value(newSeller.contactInfo),
-            jsonPath("$.registrationDate").value(newSeller.registrationDate.format(dateFormatter))
+            jsonPath("$.registrationDate").value(newSeller.registrationDate!!.format(dateFormatter))
         )
 
         // incorrect seller update by wrong id
@@ -144,7 +145,7 @@ class ShiftBackendApplicationTests {
     @Test
     fun `test basic create for seller and transaction`() {
         mapper.registerModule(JavaTimeModule()) // dateTime serialization not supported by default
-        val newSeller = Seller(
+        val newSeller = SellerDTO(
             name = "Rostislav Novikov",
             contactInfo = "rostik.228@mail.ru",
             registrationDate = LocalDateTime.of(2024, 3, 4, 4, 0)
@@ -162,18 +163,44 @@ class ShiftBackendApplicationTests {
         ).andExpect(status().isBadRequest)
 
 
-        val newTransaction = Transaction(
-            seller = Seller(id = 7),
-            amount = 1423.2342,
-            paymentType = PaymentType.CARD,
-            transactionDate = LocalDateTime.of(2024, 7, 23, 19, 0)
-        )
-        val newTransactionSerialized = mapper.writeValueAsString(newTransaction)
-
-        // correct transaction creation with setting only id of seller
+        // correct transaction creation with binding to existed seller
         mockMvc.perform(
-            post("/api/transactions/").contentType(MediaType.APPLICATION_JSON).content(newTransactionSerialized)
+            post("/api/transactions/").contentType(MediaType.APPLICATION_JSON).content(
+                mapper.writeValueAsString(
+                    TransactionDTO(
+                        seller = SellerDTO(id = 7),
+                        amount = 1423.2342,
+                        paymentType = PaymentType.CARD,
+                        transactionDate = LocalDateTime.of(2024, 7, 23, 19, 0)
+                    )
+                )
+            )
         ).andExpect(status().isCreated)
+
+        // correct transaction creation with creation of seller
+        mockMvc.perform(
+            post("/api/transactions/").contentType(MediaType.APPLICATION_JSON).content(
+                mapper.writeValueAsString(
+                    TransactionDTO(
+                        seller = SellerDTO(
+                            name = "Nikita Petrov",
+                            contactInfo = "nikita.petrov@gmail.com",
+                            registrationDate = LocalDateTime.of(2015, 10, 1, 5, 8)
+                        ),
+                        amount = 1423.2342,
+                        paymentType = PaymentType.CARD,
+                        transactionDate = LocalDateTime.of(2024, 7, 23, 19, 0)
+                    )
+                )
+            )
+        ).andExpect(status().isCreated)
+        // and check that this person is also created
+        mockMvc.perform(
+            get("/api/sellers/8")
+        ).andExpectAll(
+            status().isOk,
+            jsonPath("$.name").value("Nikita Petrov")
+        )
 
         // incorrect transaction creation
         mockMvc.perform(
