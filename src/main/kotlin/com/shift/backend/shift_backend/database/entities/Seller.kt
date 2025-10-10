@@ -2,6 +2,7 @@ package com.shift.backend.shift_backend.database.entities
 
 import jakarta.persistence.*
 import org.hibernate.envers.Audited
+import org.hibernate.envers.NotAudited
 import java.time.LocalDateTime
 
 @Entity(name = "seller")
@@ -18,7 +19,7 @@ data class Seller(
     // we allow to set future dates, which means registrationDate >= date.now()
     val registrationDate: LocalDateTime? = null,
 
-    // TODO not serialized in revision
+    @NotAudited
     @OneToMany(mappedBy = "seller", cascade = [CascadeType.REMOVE], fetch = FetchType.LAZY)
     val transactions: List<Transaction>? = null
 )

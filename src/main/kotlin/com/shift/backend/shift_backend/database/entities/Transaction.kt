@@ -3,6 +3,7 @@ package com.shift.backend.shift_backend.database.entities
 import com.shift.backend.shift_backend.database.PaymentType
 import jakarta.persistence.*
 import org.hibernate.envers.Audited
+import org.hibernate.envers.NotAudited
 import java.time.LocalDateTime
 
 @Entity(name = "transaction")
@@ -13,6 +14,7 @@ data class Transaction(
     val id: Long? = null,
 
     // TODO not serialized in revision
+    @NotAudited
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(
         name = "seller_id"
