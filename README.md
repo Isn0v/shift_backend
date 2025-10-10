@@ -1,6 +1,7 @@
 # 🗄️ Shift Backend
 
-REST API Back-End сервер для обработки запросов, написанный на стеке Spring + Kotlin в связке с PostgreSQL базой данных в соответствии со [спецификацией](https://drive.google.com/file/d/1dgcEJSDO5MFrhNctCzJ9W6VYtA5KUgQ_/view)
+REST API Back-End сервер для обработки запросов, написанный на стеке Spring + Kotlin в связке с PostgreSQL базой данных
+в соответствии со [спецификацией](https://drive.google.com/file/d/1dgcEJSDO5MFrhNctCzJ9W6VYtA5KUgQ_/view)
 
 ## 📝 API Документация
 
@@ -35,7 +36,9 @@ REST API Back-End сервер для обработки запросов, на�
       postgres
 ```
 
-> Важно, чтобы все переменные среды оставались такими же, как указано в мануале, иначе надо перенастраивать их вручную как в самом запуске PostgreSQL, так и в конфигурации Spring, а именно здесь: [application.properties](src/main/resources/application.properties), [application-prod.properties](src/main/resources/application-prod.properties)
+> Важно, чтобы все переменные среды оставались такими же, как указано в мануале, иначе надо перенастраивать их вручную
+> как в самом запуске PostgreSQL, так и в конфигурации Spring, а именно
+> здесь: [application.properties](src/main/resources/application.properties), [application-prod.properties](src/main/resources/application-prod.properties)
 
 Далее из репозитория собираем (или скачиваем из релиза) в независимый `Jar` файл и запускаем:
 

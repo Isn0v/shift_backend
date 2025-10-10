@@ -21,7 +21,8 @@ headingLevel: 2
 
 <h1 id="openapi-definition">OpenAPI definition v0</h1>
 
-> Scroll down for code samples, example requests and responses. Select a language for code samples from the tabs above or the mobile navigation menu.
+> Scroll down for code samples, example requests and responses. Select a language for code samples from the tabs above
+> or the mobile navigation menu.
 
 Base URLs:
 
@@ -41,9 +42,9 @@ Get seller by specified id
 
 <h3 id="getbyid-parameters">Parameters</h3>
 
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|id|path|integer(int64)|true|none|
+| Name | In   | Type           | Required | Description |
+|------|------|----------------|----------|-------------|
+| id   | path | integer(int64) | true     | none        |
 
 > Example responses
 
@@ -51,9 +52,9 @@ Get seller by specified id
 
 <h3 id="getbyid-responses">Responses</h3>
 
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[SellerDTO](#schemasellerdto)|
+| Status | Meaning                                                 | Description | Schema                        |
+|--------|---------------------------------------------------------|-------------|-------------------------------|
+| 200    | [OK](https://tools.ietf.org/html/rfc7231#section-6.3.1) | OK          | [SellerDTO](#schemasellerdto) |
 
 <aside class="success">
 This operation does not require authentication
@@ -80,10 +81,10 @@ This operation does not require authentication
 
 <h3 id="update-parameters">Parameters</h3>
 
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|id|path|integer(int64)|true|none|
-|body|body|[SellerDTO](#schemasellerdto)|true|none|
+| Name | In   | Type                          | Required | Description |
+|------|------|-------------------------------|----------|-------------|
+| id   | path | integer(int64)                | true     | none        |
+| body | body | [SellerDTO](#schemasellerdto) | true     | none        |
 
 > Example responses
 
@@ -91,9 +92,9 @@ This operation does not require authentication
 
 <h3 id="update-responses">Responses</h3>
 
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[SellerDTO](#schemasellerdto)|
+| Status | Meaning                                                 | Description | Schema                        |
+|--------|---------------------------------------------------------|-------------|-------------------------------|
+| 200    | [OK](https://tools.ietf.org/html/rfc7231#section-6.3.1) | OK          | [SellerDTO](#schemasellerdto) |
 
 <aside class="success">
 This operation does not require authentication
@@ -111,9 +112,9 @@ Delete seller. By deletion of the seller all transactions related to him will al
 
 <h3 id="delete-parameters">Parameters</h3>
 
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|id|path|integer(int64)|true|none|
+| Name | In   | Type           | Required | Description |
+|------|------|----------------|----------|-------------|
+| id   | path | integer(int64) | true     | none        |
 
 > Example responses
 
@@ -121,9 +122,9 @@ Delete seller. By deletion of the seller all transactions related to him will al
 
 <h3 id="delete-responses">Responses</h3>
 
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[SellerDTO](#schemasellerdto)|
+| Status | Meaning                                                 | Description | Schema                        |
+|--------|---------------------------------------------------------|-------------|-------------------------------|
+| 200    | [OK](https://tools.ietf.org/html/rfc7231#section-6.3.1) | OK          | [SellerDTO](#schemasellerdto) |
 
 <aside class="success">
 This operation does not require authentication
@@ -145,21 +146,21 @@ Get list of all sellers
 
 <h3 id="getall-responses">Responses</h3>
 
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+| Status | Meaning                                                 | Description | Schema |
+|--------|---------------------------------------------------------|-------------|--------|
+| 200    | [OK](https://tools.ietf.org/html/rfc7231#section-6.3.1) | OK          | Inline |
 
 <h3 id="getall-responseschema">Response Schema</h3>
 
 Status Code **200**
 
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|*anonymous*|[[SellerDTO](#schemasellerdto)]|false|none|none|
-|» id|integer(int64)|false|none|none|
-|» name|string|true|none|none|
-|» contactInfo|string(email)|true|none|none|
-|» registrationDate|string(date-time)|true|none|none|
+| Name               | Type                            | Required | Restrictions | Description |
+|--------------------|---------------------------------|----------|--------------|-------------|
+| *anonymous*        | [[SellerDTO](#schemasellerdto)] | false    | none         | none        |
+| » id               | integer(int64)                  | false    | none         | none        |
+| » name             | string                          | true     | none         | none        |
+| » contactInfo      | string(email)                   | true     | none         | none        |
+| » registrationDate | string(date-time)               | true     | none         | none        |
 
 <aside class="success">
 This operation does not require authentication
@@ -186,9 +187,9 @@ This operation does not require authentication
 
 <h3 id="create_1-parameters">Parameters</h3>
 
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|body|body|[SellerDTO](#schemasellerdto)|true|none|
+| Name | In   | Type                          | Required | Description |
+|------|------|-------------------------------|----------|-------------|
+| body | body | [SellerDTO](#schemasellerdto) | true     | none        |
 
 > Example responses
 
@@ -196,9 +197,9 @@ This operation does not require authentication
 
 <h3 id="create_1-responses">Responses</h3>
 
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+| Status | Meaning                                                 | Description | Schema |
+|--------|---------------------------------------------------------|-------------|--------|
+| 200    | [OK](https://tools.ietf.org/html/rfc7231#section-6.3.1) | OK          | Inline |
 
 <h3 id="create_1-responseschema">Response Schema</h3>
 
@@ -218,19 +219,19 @@ Get the list of sellers with overall transaction amount within specified period 
 
 <h3 id="findsellersbytransactionsumlessthanforperiod-parameters">Parameters</h3>
 
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|period|query|string|false|none|
-|maxSum|query|integer(int64)|true|none|
+| Name   | In    | Type           | Required | Description |
+|--------|-------|----------------|----------|-------------|
+| period | query | string         | false    | none        |
+| maxSum | query | integer(int64) | true     | none        |
 
 #### Enumerated Values
 
-|Parameter|Value|
-|---|---|
-|period|DAY|
-|period|MONTH|
-|period|QUARTER|
-|period|YEAR|
+| Parameter | Value   |
+|-----------|---------|
+| period    | DAY     |
+| period    | MONTH   |
+| period    | QUARTER |
+| period    | YEAR    |
 
 > Example responses
 
@@ -238,21 +239,21 @@ Get the list of sellers with overall transaction amount within specified period 
 
 <h3 id="findsellersbytransactionsumlessthanforperiod-responses">Responses</h3>
 
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+| Status | Meaning                                                 | Description | Schema |
+|--------|---------------------------------------------------------|-------------|--------|
+| 200    | [OK](https://tools.ietf.org/html/rfc7231#section-6.3.1) | OK          | Inline |
 
 <h3 id="findsellersbytransactionsumlessthanforperiod-responseschema">Response Schema</h3>
 
 Status Code **200**
 
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|*anonymous*|[[SellerDTO](#schemasellerdto)]|false|none|none|
-|» id|integer(int64)|false|none|none|
-|» name|string|true|none|none|
-|» contactInfo|string(email)|true|none|none|
-|» registrationDate|string(date-time)|true|none|none|
+| Name               | Type                            | Required | Restrictions | Description |
+|--------------------|---------------------------------|----------|--------------|-------------|
+| *anonymous*        | [[SellerDTO](#schemasellerdto)] | false    | none         | none        |
+| » id               | integer(int64)                  | false    | none         | none        |
+| » name             | string                          | true     | none         | none        |
+| » contactInfo      | string(email)                   | true     | none         | none        |
+| » registrationDate | string(date-time)               | true     | none         | none        |
 
 <aside class="success">
 This operation does not require authentication
@@ -270,11 +271,11 @@ Get the list of sellers with overall transaction amount within custom period not
 
 <h3 id="findsellersbytransactionsumlessthanforcustomperiod-parameters">Parameters</h3>
 
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|from|query|string(date-time)|true|none|
-|to|query|string(date-time)|true|none|
-|maxSum|query|integer(int64)|true|none|
+| Name   | In    | Type              | Required | Description |
+|--------|-------|-------------------|----------|-------------|
+| from   | query | string(date-time) | true     | none        |
+| to     | query | string(date-time) | true     | none        |
+| maxSum | query | integer(int64)    | true     | none        |
 
 > Example responses
 
@@ -282,21 +283,21 @@ Get the list of sellers with overall transaction amount within custom period not
 
 <h3 id="findsellersbytransactionsumlessthanforcustomperiod-responses">Responses</h3>
 
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+| Status | Meaning                                                 | Description | Schema |
+|--------|---------------------------------------------------------|-------------|--------|
+| 200    | [OK](https://tools.ietf.org/html/rfc7231#section-6.3.1) | OK          | Inline |
 
 <h3 id="findsellersbytransactionsumlessthanforcustomperiod-responseschema">Response Schema</h3>
 
 Status Code **200**
 
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|*anonymous*|[[SellerDTO](#schemasellerdto)]|false|none|none|
-|» id|integer(int64)|false|none|none|
-|» name|string|true|none|none|
-|» contactInfo|string(email)|true|none|none|
-|» registrationDate|string(date-time)|true|none|none|
+| Name               | Type                            | Required | Restrictions | Description |
+|--------------------|---------------------------------|----------|--------------|-------------|
+| *anonymous*        | [[SellerDTO](#schemasellerdto)] | false    | none         | none        |
+| » id               | integer(int64)                  | false    | none         | none        |
+| » name             | string                          | true     | none         | none        |
+| » contactInfo      | string(email)                   | true     | none         | none        |
+| » registrationDate | string(date-time)               | true     | none         | none        |
 
 <aside class="success">
 This operation does not require authentication
@@ -314,18 +315,18 @@ Get the seller with the highest amount of transactions within specified time per
 
 <h3 id="findtopsellerforperiod-parameters">Parameters</h3>
 
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|period|query|string|false|none|
+| Name   | In    | Type   | Required | Description |
+|--------|-------|--------|----------|-------------|
+| period | query | string | false    | none        |
 
 #### Enumerated Values
 
-|Parameter|Value|
-|---|---|
-|period|DAY|
-|period|MONTH|
-|period|QUARTER|
-|period|YEAR|
+| Parameter | Value   |
+|-----------|---------|
+| period    | DAY     |
+| period    | MONTH   |
+| period    | QUARTER |
+| period    | YEAR    |
 
 > Example responses
 
@@ -333,9 +334,9 @@ Get the seller with the highest amount of transactions within specified time per
 
 <h3 id="findtopsellerforperiod-responses">Responses</h3>
 
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[SellerDTO](#schemasellerdto)|
+| Status | Meaning                                                 | Description | Schema                        |
+|--------|---------------------------------------------------------|-------------|-------------------------------|
+| 200    | [OK](https://tools.ietf.org/html/rfc7231#section-6.3.1) | OK          | [SellerDTO](#schemasellerdto) |
 
 <aside class="success">
 This operation does not require authentication
@@ -353,10 +354,10 @@ Get the seller with the highest amount of transactions within custom time period
 
 <h3 id="findtopsellerforcustomperiod-parameters">Parameters</h3>
 
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|from|query|string(date-time)|true|none|
-|to|query|string(date-time)|true|none|
+| Name | In    | Type              | Required | Description |
+|------|-------|-------------------|----------|-------------|
+| from | query | string(date-time) | true     | none        |
+| to   | query | string(date-time) | true     | none        |
 
 > Example responses
 
@@ -364,9 +365,9 @@ Get the seller with the highest amount of transactions within custom time period
 
 <h3 id="findtopsellerforcustomperiod-responses">Responses</h3>
 
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[SellerDTO](#schemasellerdto)|
+| Status | Meaning                                                 | Description | Schema                        |
+|--------|---------------------------------------------------------|-------------|-------------------------------|
+| 200    | [OK](https://tools.ietf.org/html/rfc7231#section-6.3.1) | OK          | [SellerDTO](#schemasellerdto) |
 
 <aside class="success">
 This operation does not require authentication
@@ -390,34 +391,34 @@ Get list of all transactions
 
 <h3 id="findall-responses">Responses</h3>
 
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+| Status | Meaning                                                 | Description | Schema |
+|--------|---------------------------------------------------------|-------------|--------|
+| 200    | [OK](https://tools.ietf.org/html/rfc7231#section-6.3.1) | OK          | Inline |
 
 <h3 id="findall-responseschema">Response Schema</h3>
 
 Status Code **200**
 
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|*anonymous*|[[TransactionDTO](#schematransactiondto)]|false|none|none|
-|» id|integer(int64)|false|none|none|
-|» seller|[SellerDTO](#schemasellerdto)|false|none|none|
-|»» id|integer(int64)|false|none|none|
-|»» name|string|true|none|none|
-|»» contactInfo|string(email)|true|none|none|
-|»» registrationDate|string(date-time)|true|none|none|
-|» amount|number(double)|true|none|none|
-|» paymentType|string|true|none|none|
-|» transactionDate|string(date-time)|true|none|none|
+| Name                | Type                                      | Required | Restrictions | Description |
+|---------------------|-------------------------------------------|----------|--------------|-------------|
+| *anonymous*         | [[TransactionDTO](#schematransactiondto)] | false    | none         | none        |
+| » id                | integer(int64)                            | false    | none         | none        |
+| » seller            | [SellerDTO](#schemasellerdto)             | false    | none         | none        |
+| »» id               | integer(int64)                            | false    | none         | none        |
+| »» name             | string                                    | true     | none         | none        |
+| »» contactInfo      | string(email)                             | true     | none         | none        |
+| »» registrationDate | string(date-time)                         | true     | none         | none        |
+| » amount            | number(double)                            | true     | none         | none        |
+| » paymentType       | string                                    | true     | none         | none        |
+| » transactionDate   | string(date-time)                         | true     | none         | none        |
 
 #### Enumerated Values
 
-|Property|Value|
-|---|---|
-|paymentType|CASH|
-|paymentType|CARD|
-|paymentType|TRANSFER|
+| Property    | Value    |
+|-------------|----------|
+| paymentType | CASH     |
+| paymentType | CARD     |
+| paymentType | TRANSFER |
 
 <aside class="success">
 This operation does not require authentication
@@ -431,7 +432,8 @@ This operation does not require authentication
 
 *Create transaction *
 
-Creates transaction. To refer to existed seller, seller.id must be specified and other SellerDTO fields will be ignored, otherwise specify all SellerDTO fields without seller.id to create new seller
+Creates transaction. To refer to existed seller, seller.id must be specified and other SellerDTO fields will be ignored,
+otherwise specify all SellerDTO fields without seller.id to create new seller
 
 > Body parameter
 
@@ -452,9 +454,9 @@ Creates transaction. To refer to existed seller, seller.id must be specified and
 
 <h3 id="create-parameters">Parameters</h3>
 
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|body|body|[TransactionDTO](#schematransactiondto)|true|none|
+| Name | In   | Type                                    | Required | Description |
+|------|------|-----------------------------------------|----------|-------------|
+| body | body | [TransactionDTO](#schematransactiondto) | true     | none        |
 
 > Example responses
 
@@ -462,9 +464,9 @@ Creates transaction. To refer to existed seller, seller.id must be specified and
 
 <h3 id="create-responses">Responses</h3>
 
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+| Status | Meaning                                                 | Description | Schema |
+|--------|---------------------------------------------------------|-------------|--------|
+| 200    | [OK](https://tools.ietf.org/html/rfc7231#section-6.3.1) | OK          | Inline |
 
 <h3 id="create-responseschema">Response Schema</h3>
 
@@ -484,9 +486,9 @@ Get transaction by specified id
 
 <h3 id="findbyid-parameters">Parameters</h3>
 
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|id|path|integer(int64)|true|none|
+| Name | In   | Type           | Required | Description |
+|------|------|----------------|----------|-------------|
+| id   | path | integer(int64) | true     | none        |
 
 > Example responses
 
@@ -494,9 +496,9 @@ Get transaction by specified id
 
 <h3 id="findbyid-responses">Responses</h3>
 
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[TransactionDTO](#schematransactiondto)|
+| Status | Meaning                                                 | Description | Schema                                  |
+|--------|---------------------------------------------------------|-------------|-----------------------------------------|
+| 200    | [OK](https://tools.ietf.org/html/rfc7231#section-6.3.1) | OK          | [TransactionDTO](#schematransactiondto) |
 
 <aside class="success">
 This operation does not require authentication
@@ -514,9 +516,9 @@ Get transactions of seller by specified seller id
 
 <h3 id="findbysellerid-parameters">Parameters</h3>
 
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|id|path|integer(int64)|true|none|
+| Name | In   | Type           | Required | Description |
+|------|------|----------------|----------|-------------|
+| id   | path | integer(int64) | true     | none        |
 
 > Example responses
 
@@ -524,34 +526,34 @@ Get transactions of seller by specified seller id
 
 <h3 id="findbysellerid-responses">Responses</h3>
 
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+| Status | Meaning                                                 | Description | Schema |
+|--------|---------------------------------------------------------|-------------|--------|
+| 200    | [OK](https://tools.ietf.org/html/rfc7231#section-6.3.1) | OK          | Inline |
 
 <h3 id="findbysellerid-responseschema">Response Schema</h3>
 
 Status Code **200**
 
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|*anonymous*|[[TransactionDTO](#schematransactiondto)]|false|none|none|
-|» id|integer(int64)|false|none|none|
-|» seller|[SellerDTO](#schemasellerdto)|false|none|none|
-|»» id|integer(int64)|false|none|none|
-|»» name|string|true|none|none|
-|»» contactInfo|string(email)|true|none|none|
-|»» registrationDate|string(date-time)|true|none|none|
-|» amount|number(double)|true|none|none|
-|» paymentType|string|true|none|none|
-|» transactionDate|string(date-time)|true|none|none|
+| Name                | Type                                      | Required | Restrictions | Description |
+|---------------------|-------------------------------------------|----------|--------------|-------------|
+| *anonymous*         | [[TransactionDTO](#schematransactiondto)] | false    | none         | none        |
+| » id                | integer(int64)                            | false    | none         | none        |
+| » seller            | [SellerDTO](#schemasellerdto)             | false    | none         | none        |
+| »» id               | integer(int64)                            | false    | none         | none        |
+| »» name             | string                                    | true     | none         | none        |
+| »» contactInfo      | string(email)                             | true     | none         | none        |
+| »» registrationDate | string(date-time)                         | true     | none         | none        |
+| » amount            | number(double)                            | true     | none         | none        |
+| » paymentType       | string                                    | true     | none         | none        |
+| » transactionDate   | string(date-time)                         | true     | none         | none        |
 
 #### Enumerated Values
 
-|Property|Value|
-|---|---|
-|paymentType|CASH|
-|paymentType|CARD|
-|paymentType|TRANSFER|
+| Property    | Value    |
+|-------------|----------|
+| paymentType | CASH     |
+| paymentType | CARD     |
+| paymentType | TRANSFER |
 
 <aside class="success">
 This operation does not require authentication
@@ -578,12 +580,12 @@ This operation does not require authentication
 
 ### Properties
 
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|id|integer(int64)|false|none|none|
-|name|string|true|none|none|
-|contactInfo|string(email)|true|none|none|
-|registrationDate|string(date-time)|true|none|none|
+| Name             | Type              | Required | Restrictions | Description |
+|------------------|-------------------|----------|--------------|-------------|
+| id               | integer(int64)    | false    | none         | none        |
+| name             | string            | true     | none         | none        |
+| contactInfo      | string(email)     | true     | none         | none        |
+| registrationDate | string(date-time) | true     | none         | none        |
 
 <h2 id="tocS_TransactionDTO">TransactionDTO</h2>
 <!-- backwards compatibility -->
@@ -610,19 +612,19 @@ This operation does not require authentication
 
 ### Properties
 
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|id|integer(int64)|false|none|none|
-|seller|[SellerDTO](#schemasellerdto)|false|none|none|
-|amount|number(double)|true|none|none|
-|paymentType|string|true|none|none|
-|transactionDate|string(date-time)|true|none|none|
+| Name            | Type                          | Required | Restrictions | Description |
+|-----------------|-------------------------------|----------|--------------|-------------|
+| id              | integer(int64)                | false    | none         | none        |
+| seller          | [SellerDTO](#schemasellerdto) | false    | none         | none        |
+| amount          | number(double)                | true     | none         | none        |
+| paymentType     | string                        | true     | none         | none        |
+| transactionDate | string(date-time)             | true     | none         | none        |
 
 #### Enumerated Values
 
-|Property|Value|
-|---|---|
-|paymentType|CASH|
-|paymentType|CARD|
-|paymentType|TRANSFER|
+| Property    | Value    |
+|-------------|----------|
+| paymentType | CASH     |
+| paymentType | CARD     |
+| paymentType | TRANSFER |
 
