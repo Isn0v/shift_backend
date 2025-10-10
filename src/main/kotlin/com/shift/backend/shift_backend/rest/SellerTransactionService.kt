@@ -1,6 +1,7 @@
 package com.shift.backend.shift_backend.rest
 
 import com.shift.backend.shift_backend.database.PeriodType
+import com.shift.backend.shift_backend.database.entities.Seller
 import com.shift.backend.shift_backend.database.repositories.SellerRepository
 import com.shift.backend.shift_backend.database.repositories.TransactionRepository
 import com.shift.backend.shift_backend.rest.data.SellerDTO
@@ -10,7 +11,6 @@ import org.springframework.http.ResponseEntity
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 import org.springframework.web.server.ResponseStatusException
-import java.net.URI
 import java.time.LocalDateTime
 
 @Service
@@ -63,34 +63,28 @@ class SellerTransactionService(
     fun createSeller(sellerDTO: SellerDTO): ResponseEntity<Any> {
         val seller = SellerDTO.toSeller(sellerDTO)
         sellerRepository.save(seller)
-        val sellerUri = URI("/api/sellers/${seller.id}")
-        return ResponseEntity.created(sellerUri).build()
+        return ResponseEntity(HttpStatus.CREATED)
+    }
+
+    fun resolveSeller(sellerDTO: SellerDTO?): Seller {
+        return when {
+            sellerDTO?.id != null -> sellerRepository.findById(sellerDTO.id).orElseThrow {
+                ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Seller with id=${sellerDTO.id} not found. Create transaction with all seller fields without setting seller.id"
+                )
+            }
+
+            sellerDTO != null -> sellerRepository.save(SellerDTO.toSeller(sellerDTO))
+            else -> throw ResponseStatusException(HttpStatus.BAD_REQUEST, "Seller is not specified")
+        }
     }
 
     fun createTransaction(transactionDTO: TransactionDTO): ResponseEntity<Any> {
-        var newTransactionDTO = transactionDTO
-        // TODO add test for this
-        // resolve seller in transaction by seller id
-        if (transactionDTO.seller?.id != null) {
-            val seller = sellerRepository.findById(transactionDTO.seller.id).orElseThrow {
-                ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "Seller with id=${transactionDTO.seller.id} not found. Create transaction with all seller fields without setting seller.id"
-                )
-            }
-            newTransactionDTO = TransactionDTO(
-                id = newTransactionDTO.id,
-                seller = SellerDTO.fromSeller(seller),
-                amount = newTransactionDTO.amount,
-                paymentType = newTransactionDTO.paymentType,
-                transactionDate = newTransactionDTO.transactionDate
-            )
-        }
-
-        val transaction = TransactionDTO.toTransaction(newTransactionDTO)
+        val seller = resolveSeller(transactionDTO.seller)
+        val transaction = TransactionDTO.toTransaction(transactionDTO).copy(seller = seller)
         transactionRepository.save(transaction)
-        val transactionUri = URI("/api/transactions/${transaction.id}")
-        return ResponseEntity.created(transactionUri).build()
+        return ResponseEntity(HttpStatus.CREATED)
     }
 
     fun updateSeller(id: Long, updatedSellerDTO: SellerDTO): ResponseEntity<SellerDTO> {
