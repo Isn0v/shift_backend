@@ -145,7 +145,7 @@ class ShiftBackendApplicationTests {
     fun `test basic create for seller and transaction`() {
         mapper.registerModule(JavaTimeModule()) // dateTime serialization not supported by default
         val newSeller = Seller(
-            name = "Rostislav Panchenko",
+            name = "Rostislav Novikov",
             contactInfo = "rostik.228@mail.ru",
             registrationDate = LocalDateTime.of(2024, 3, 4, 4, 0)
         )
@@ -163,14 +163,14 @@ class ShiftBackendApplicationTests {
 
 
         val newTransaction = Transaction(
-            seller = newSeller,
+            seller = Seller(id = 7),
             amount = 1423.2342,
             paymentType = PaymentType.CARD,
             transactionDate = LocalDateTime.of(2024, 7, 23, 19, 0)
         )
         val newTransactionSerialized = mapper.writeValueAsString(newTransaction)
 
-        // correct transaction creation
+        // correct transaction creation with setting only id of seller
         mockMvc.perform(
             post("/api/transactions/").contentType(MediaType.APPLICATION_JSON).content(newTransactionSerialized)
         ).andExpect(status().isCreated)
