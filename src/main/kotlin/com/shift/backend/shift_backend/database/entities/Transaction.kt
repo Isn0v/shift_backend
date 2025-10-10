@@ -2,11 +2,12 @@ package com.shift.backend.shift_backend.database.entities
 
 import com.shift.backend.shift_backend.database.PaymentType
 import jakarta.persistence.*
+import org.hibernate.envers.Audited
 import java.time.LocalDateTime
 
 @Entity(name = "transaction")
 @Table(name = "transaction")
-//@Audited
+@Audited
 data class Transaction(
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     val id: Long? = null,

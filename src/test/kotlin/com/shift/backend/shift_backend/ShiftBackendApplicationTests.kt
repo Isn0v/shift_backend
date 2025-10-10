@@ -4,7 +4,6 @@ import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule
 import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import com.shift.backend.shift_backend.database.PaymentType
 import com.shift.backend.shift_backend.database.PeriodType
-import com.shift.backend.shift_backend.database.entities.Seller
 import com.shift.backend.shift_backend.rest.data.SellerDTO
 import com.shift.backend.shift_backend.rest.data.TransactionDTO
 import org.hamcrest.Matchers.hasSize
