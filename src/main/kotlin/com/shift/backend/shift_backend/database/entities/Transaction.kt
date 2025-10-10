@@ -13,7 +13,7 @@ data class Transaction(
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     val id: Long? = null,
 
-    @ManyToOne(cascade = [CascadeType.PERSIST]) // we save all sellers related to this transaction before saving the transaction
+    @ManyToOne
     @JoinColumn(
         name = "seller_id"
     )
