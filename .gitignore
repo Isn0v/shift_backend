@@ -1,4 +1,5 @@
 HELP.md
+isnov-backend.jar
 .gradle
 build/
 !gradle/wrapper/gradle-wrapper.jar
