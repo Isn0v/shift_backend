@@ -100,13 +100,11 @@ class SellerTransactionService(
     }
 
     fun deleteSellerById(id: Long): ResponseEntity<SellerDTO?> {
-        val sellerOption = sellerRepository.findById(id)
-        if (sellerOption.isEmpty) {
+        val seller = sellerRepository.findById(id).orElseThrow {
             throw ResponseStatusException(HttpStatus.NO_CONTENT, "No seller with id=$id found to delete")
-        } else {
-            sellerRepository.deleteById(id)
-            return ResponseEntity.ok(SellerDTO.fromSeller(sellerOption.get()))
         }
+        sellerRepository.delete(seller)
+        return ResponseEntity.ok(SellerDTO.fromSeller(seller))
     }
 
     fun findTopSellerForCustomPeriod(from: LocalDateTime, to: LocalDateTime): ResponseEntity<SellerDTO> {

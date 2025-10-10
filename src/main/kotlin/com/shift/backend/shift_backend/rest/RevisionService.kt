@@ -10,17 +10,19 @@ import org.hibernate.envers.RevisionType
 import org.hibernate.envers.query.AuditEntity
 import org.springframework.http.ResponseEntity
 import org.springframework.stereotype.Service
+import org.springframework.transaction.annotation.Transactional
 import kotlin.reflect.KClass
 
 @Service
 class RevisionService(
     val entityManager: EntityManager
 ) {
-    val auditReader: AuditReader = AuditReaderFactory.get(entityManager)
 
+    @Transactional(readOnly = true)
     fun <T : Any> getEntityRevisions(
         clazz: KClass<T>, responseTriple: (Array<Any>) -> Triple<T, MyRevisionEntity, RevisionType>
     ): ResponseEntity<List<Triple<T, MyRevisionEntity, RevisionType>>> {
+        val auditReader: AuditReader = AuditReaderFactory.get(entityManager)
         val query = auditReader.createQuery().forRevisionsOfEntity(clazz.java, false, true)
             .addOrder(AuditEntity.revisionNumber().asc())
         val revisions = query.resultList.filterIsInstance<Array<Any>>().map(responseTriple)
@@ -35,10 +37,11 @@ class RevisionService(
         Triple(array[0] as Transaction, array[1] as MyRevisionEntity, array[2] as RevisionType)
     }
 
-
+    @Transactional(readOnly = true)
     fun <T : Any> getEntityRevisionsById(
         clazz: KClass<T>, id: Long, responseTriple: (Array<Any>) -> Triple<T, MyRevisionEntity, RevisionType>
     ): ResponseEntity<List<Triple<T, MyRevisionEntity, RevisionType>>> {
+        val auditReader: AuditReader = AuditReaderFactory.get(entityManager)
         val query = auditReader.createQuery().forRevisionsOfEntity(clazz.java, false, true).add(AuditEntity.id().eq(id))
         val revisions = query.resultList.filterIsInstance<Array<Any>>().map(responseTriple)
         return ResponseEntity.ok(revisions)
@@ -53,7 +56,9 @@ class RevisionService(
         Triple(array[0] as Transaction, array[1] as MyRevisionEntity, array[2] as RevisionType)
     }
 
+    @Transactional(readOnly = true)
     fun <T : Any> getEntityByIdAndRevision(clazz: KClass<T>, entityId: Long, revisionId: Long): ResponseEntity<T> {
+        val auditReader: AuditReader = AuditReaderFactory.get(entityManager)
         val entity = auditReader.find(clazz.java, entityId, revisionId)
         return ResponseEntity.ok(entity)
     }

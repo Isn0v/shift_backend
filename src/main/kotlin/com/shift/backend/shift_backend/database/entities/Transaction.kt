@@ -12,7 +12,8 @@ data class Transaction(
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     val id: Long? = null,
 
-    @ManyToOne
+    // TODO not serialized in revision
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(
         name = "seller_id"
     )

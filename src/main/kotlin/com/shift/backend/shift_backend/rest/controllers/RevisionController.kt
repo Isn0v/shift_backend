@@ -54,7 +54,7 @@ class RevisionController(val revisionService: RevisionService) {
     fun getSellerByIdAndRevision(@PathVariable sellerId: Long, @PathVariable revisionId: Long) =
         revisionService.getSellerByIdAndRevision(sellerId, revisionId)
 
-    @GetMapping("/sellers/{transactionId}/{revisionId}")
+    @GetMapping("/transactions/{transactionId}/{revisionId}")
     @Operation(
         summary = "Get Seller data by seller id and revision id",
         description = "Get Seller data specified by sellerId by at the moment of revision specified by revisionId",

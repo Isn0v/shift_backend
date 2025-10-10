@@ -18,7 +18,8 @@ data class Seller(
     // we allow to set future dates, which means registrationDate >= date.now()
     val registrationDate: LocalDateTime? = null,
 
-    @OneToMany(mappedBy = "seller", cascade = [CascadeType.ALL], fetch = FetchType.LAZY)
+    // TODO not serialized in revision
+    @OneToMany(mappedBy = "seller", cascade = [CascadeType.REMOVE], fetch = FetchType.LAZY)
     val transactions: List<Transaction>? = null
 )
 
