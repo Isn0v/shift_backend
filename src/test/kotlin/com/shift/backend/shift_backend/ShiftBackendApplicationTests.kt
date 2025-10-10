@@ -85,7 +85,7 @@ class ShiftBackendApplicationTests {
     @Test
     fun `test update seller by id`() {
         mapper.registerModule(JavaTimeModule()) // dateTime serialization not supported by default
-        val newSeller = Seller(
+        val newSeller = SellerDTO(
             name = "Sergey Ivanov",
             contactInfo = "sergey.ivanov@mail.ru",
             registrationDate = LocalDateTime.of(2025, 5, 7, 16, 0)
