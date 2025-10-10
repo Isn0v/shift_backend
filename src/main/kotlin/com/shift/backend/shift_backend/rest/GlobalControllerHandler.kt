@@ -60,7 +60,7 @@ class GlobalExceptionHandler {
     @ExceptionHandler(Exception::class)
     fun handleGeneralException(ex: Exception): ResponseEntity<ErrorResponse> {
         val errorResponse = ErrorResponse(
-            error = "Internal Server Error",
+            error = ex::class.toString(),
             message = "An unexpected error occurred: ${ex.message}.",
             status = HttpStatus.INTERNAL_SERVER_ERROR.value()
         )
