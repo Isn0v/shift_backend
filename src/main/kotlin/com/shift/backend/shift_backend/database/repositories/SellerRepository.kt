@@ -1,6 +1,7 @@
 package com.shift.backend.shift_backend.database.repositories
 
 import com.shift.backend.shift_backend.database.entities.Seller
+import com.shift.backend.shift_backend.database.entities.Transaction
 import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.data.jpa.repository.Query
 import org.springframework.data.repository.query.Param
@@ -10,7 +11,6 @@ import java.time.LocalDateTime
 
 @Repository
 interface SellerRepository : JpaRepository<Seller, Long> {
-//   TODO interface SellerRepository : JpaRepository<Seller, Long>, RevisionRepository<Seller, Long, Long> {
 
     // future period interval is allowed (from >= date.now() or to >= date.now())
     // condition (from < to) remains consistent
@@ -38,4 +38,11 @@ interface SellerRepository : JpaRepository<Seller, Long> {
         @Param("to") to: LocalDateTime,
         @Param("maxSum") maxSum: Long
     ): List<Seller>
+
+    @Query(
+        "SELECT t FROM transaction t " +
+                "JOIN t.seller s WHERE s.id = :sellerId " +
+                "ORDER BY t.transactionDate ASC"
+    )
+    fun findTransactionsBySellerIdOrdered(@Param("sellerId") sellerId: Long): List<Transaction>
 }
