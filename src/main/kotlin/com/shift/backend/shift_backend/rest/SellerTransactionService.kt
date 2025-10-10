@@ -21,11 +21,12 @@ class SellerTransactionService(
 
     @Transactional(readOnly = true)
     fun findTransactionsBySellerId(sellerId: Long): ResponseEntity<List<TransactionDTO>> {
-        val transactions = sellerRepository.findById(sellerId).orElseThrow {
+        sellerRepository.findById(sellerId).orElseThrow {
             ResponseStatusException(
                 HttpStatus.NOT_FOUND, "Seller with id=$sellerId is not found"
             )
-        }.transactions!!
+        }
+        val transactions = sellerRepository.findTransactionsBySellerIdOrdered(sellerId)
 
         val transactionsDTO = transactions.map { transaction -> TransactionDTO.fromTransaction(transaction) }
         return ResponseEntity.ok(transactionsDTO)
@@ -104,6 +105,9 @@ class SellerTransactionService(
         val seller = sellerRepository.findById(id).orElseThrow {
             throw ResponseStatusException(HttpStatus.NO_CONTENT, "No seller with id=$id found to delete")
         }
+        val sellerTransactions = sellerRepository.findTransactionsBySellerIdOrdered(id)
+        sellerTransactions.forEach { transactionRepository.delete(it) }
+
         sellerRepository.delete(seller)
         return ResponseEntity.ok(SellerDTO.fromSeller(seller))
     }

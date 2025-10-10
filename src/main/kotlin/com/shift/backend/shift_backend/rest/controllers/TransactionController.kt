@@ -24,7 +24,6 @@ class TransactionController(
     fun findById(@PathVariable id: Long) = sellerTransactionService.findTransactionById(id)
 
     @PostMapping("/")
-    // TODO user can specify only seller.id without entire seller request body (fix logic or structure of TransactionDTO)
     @Operation(
         summary = "Create transaction ",
         description = "Creates transaction. To refer to existed seller, " +
