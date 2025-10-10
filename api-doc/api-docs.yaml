@@ -3,23 +3,23 @@ info:
   title: OpenAPI definition
   version: v0
 servers:
-  - url: http://localhost:8080
-    description: Generated server url
+- url: http://localhost:8080
+  description: Generated server url
 paths:
   /api/sellers/{id}:
     get:
       tags:
-        - seller
+      - seller
       summary: Seller by id
       description: Get seller by specified id
       operationId: getById
       parameters:
-        - name: id
-          in: path
-          required: true
-          schema:
-            type: integer
-            format: int64
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
       responses:
         "200":
           description: OK
@@ -29,16 +29,16 @@ paths:
                 $ref: "#/components/schemas/SellerDTO"
     put:
       tags:
-        - seller
+      - seller
       summary: Update seller
       operationId: update
       parameters:
-        - name: id
-          in: path
-          required: true
-          schema:
-            type: integer
-            format: int64
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
       requestBody:
         content:
           application/json:
@@ -54,18 +54,18 @@ paths:
                 $ref: "#/components/schemas/SellerDTO"
     delete:
       tags:
-        - seller
+      - seller
       summary: Delete seller
       description: Delete seller. By deletion of the seller all transactions related
         to him will also be deleted
       operationId: delete
       parameters:
-        - name: id
-          in: path
-          required: true
-          schema:
-            type: integer
-            format: int64
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
       responses:
         "200":
           description: OK
@@ -76,7 +76,7 @@ paths:
   /api/transactions/:
     get:
       tags:
-        - transaction
+      - transaction
       summary: List of transactions
       description: Get list of all transactions
       operationId: findAll
@@ -91,7 +91,7 @@ paths:
                   $ref: "#/components/schemas/TransactionDTO"
     post:
       tags:
-        - transaction
+      - transaction
       summary: 'Create transaction '
       description: "Creates transaction. To refer to existed seller, seller.id must\
         \ be specified and other SellerDTO fields will be ignored, otherwise specify\
@@ -113,7 +113,7 @@ paths:
   /api/sellers/:
     get:
       tags:
-        - seller
+      - seller
       summary: List of sellers
       description: Get list of all sellers
       operationId: getAll
@@ -128,7 +128,7 @@ paths:
                   $ref: "#/components/schemas/SellerDTO"
     post:
       tags:
-        - seller
+      - seller
       summary: Create seller
       operationId: create_1
       requestBody:
@@ -147,17 +147,17 @@ paths:
   /api/transactions/{id}:
     get:
       tags:
-        - transaction
+      - transaction
       summary: Transaction by id
       description: Get transaction by specified id
       operationId: findById
       parameters:
-        - name: id
-          in: path
-          required: true
-          schema:
-            type: integer
-            format: int64
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
       responses:
         "200":
           description: OK
@@ -168,18 +168,18 @@ paths:
   /api/transactions/seller/{id}:
     get:
       tags:
-        - transaction
-        - seller
+      - transaction
+      - seller
       summary: Seller transactions
       description: Get transactions of seller by specified seller id
       operationId: findBySellerId
       parameters:
-        - name: id
-          in: path
-          required: true
-          schema:
-            type: integer
-            format: int64
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
       responses:
         "200":
           description: OK
@@ -192,29 +192,29 @@ paths:
   /api/sellers/transactions-summary:
     get:
       tags:
-        - seller
+      - seller
       summary: Transaction summary of sellers for specified period
       description: Get the list of sellers with overall transaction amount within
         specified period not much than maxSize
       operationId: findSellersByTransactionSumLessThanForPeriod
       parameters:
-        - name: period
-          in: query
-          required: false
-          schema:
-            type: string
-            enum:
-              - DAY
-              - MONTH
-              - QUARTER
-              - YEAR
-        - name: maxSum
-          in: query
-          required: true
-          schema:
-            type: integer
-            format: int64
-            exclusiveMinimum: 0
+      - name: period
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - DAY
+          - MONTH
+          - QUARTER
+          - YEAR
+      - name: maxSum
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+          exclusiveMinimum: 0
       responses:
         "200":
           description: OK
@@ -227,31 +227,31 @@ paths:
   /api/sellers/transactions-summary/custom:
     get:
       tags:
-        - seller
+      - seller
       summary: Transaction summary of sellers for custom period
       description: Get the list of sellers with overall transaction amount within
         custom period not much than maxSize
       operationId: findSellersByTransactionSumLessThanForCustomPeriod
       parameters:
-        - name: from
-          in: query
-          required: true
-          schema:
-            type: string
-            format: date-time
-        - name: to
-          in: query
-          required: true
-          schema:
-            type: string
-            format: date-time
-        - name: maxSum
-          in: query
-          required: true
-          schema:
-            type: integer
-            format: int64
-            exclusiveMinimum: 0
+      - name: from
+        in: query
+        required: true
+        schema:
+          type: string
+          format: date-time
+      - name: to
+        in: query
+        required: true
+        schema:
+          type: string
+          format: date-time
+      - name: maxSum
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+          exclusiveMinimum: 0
       responses:
         "200":
           description: OK
@@ -264,22 +264,22 @@ paths:
   /api/sellers/top:
     get:
       tags:
-        - seller
+      - seller
       summary: Top seller for specified period
       description: Get the seller with the highest amount of transactions within specified
         time period
       operationId: findTopSellerForPeriod
       parameters:
-        - name: period
-          in: query
-          required: false
-          schema:
-            type: string
-            enum:
-              - DAY
-              - MONTH
-              - QUARTER
-              - YEAR
+      - name: period
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - DAY
+          - MONTH
+          - QUARTER
+          - YEAR
       responses:
         "200":
           description: OK
@@ -290,24 +290,24 @@ paths:
   /api/sellers/top/custom:
     get:
       tags:
-        - seller
+      - seller
       summary: Top seller for custom period
       description: Get the seller with the highest amount of transactions within custom
         time period
       operationId: findTopSellerForCustomPeriod
       parameters:
-        - name: from
-          in: query
-          required: true
-          schema:
-            type: string
-            format: date-time
-        - name: to
-          in: query
-          required: true
-          schema:
-            type: string
-            format: date-time
+      - name: from
+        in: query
+        required: true
+        schema:
+          type: string
+          format: date-time
+      - name: to
+        in: query
+        required: true
+        schema:
+          type: string
+          format: date-time
       responses:
         "200":
           description: OK
@@ -315,6 +315,144 @@ paths:
             '*/*':
               schema:
                 $ref: "#/components/schemas/SellerDTO"
+  /api/revision/transactions:
+    get:
+      tags:
+      - revision-transaction
+      summary: Get revision data for all transactions
+      description: "Get Transaction data, Revision information and Revision Type for\
+        \ all transactions"
+      operationId: getTransactionRevisions
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TripleTransactionMyRevisionEntityRevisionType"
+  /api/revision/transactions/{transactionId}/{revisionId}:
+    get:
+      tags:
+      - revision-seller
+      summary: Get Seller data by seller id and revision id
+      description: Get Seller data specified by sellerId by at the moment of revision
+        specified by revisionId
+      operationId: getTransactionByIdAndRevision
+      parameters:
+      - name: transactionId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: revisionId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/Transaction"
+  /api/revision/transactions/{id}:
+    get:
+      tags:
+      - revision-transaction
+      summary: Get revision data for Transaction by id
+      description: "Get Transaction data, Revision information and Revision Type for\
+        \ the transaction specified by id"
+      operationId: getTransactionRevisionsById
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TripleTransactionMyRevisionEntityRevisionType"
+  /api/revision/sellers:
+    get:
+      tags:
+      - revision-seller
+      summary: Get revision data for all sellers
+      description: "Get Seller data, Revision information and Revision Type for all\
+        \ sellers"
+      operationId: getSellerRevisions
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TripleSellerMyRevisionEntityRevisionType"
+  /api/revision/sellers/{sellerId}/{revisionId}:
+    get:
+      tags:
+      - revision-seller
+      summary: Get Seller data by seller id and revision id
+      description: Get Seller data specified by sellerId by at the moment of revision
+        specified by revisionId
+      operationId: getSellerByIdAndRevision
+      parameters:
+      - name: sellerId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: revisionId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/Seller"
+  /api/revision/sellers/{id}:
+    get:
+      tags:
+      - revision-seller
+      summary: Get revision data for Seller by id
+      description: "Get Seller data, Revision information and Revision Type for the\
+        \ seller specified by id"
+      operationId: getSellerRevisionsById
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TripleSellerMyRevisionEntityRevisionType"
 components:
   schemas:
     SellerDTO:
@@ -333,9 +471,9 @@ components:
           type: string
           format: date-time
       required:
-        - contactInfo
-        - name
-        - registrationDate
+      - contactInfo
+      - name
+      - registrationDate
     TransactionDTO:
       type: object
       properties:
@@ -350,13 +488,103 @@ components:
         paymentType:
           type: string
           enum:
-            - CASH
-            - CARD
-            - TRANSFER
+          - CASH
+          - CARD
+          - TRANSFER
         transactionDate:
           type: string
           format: date-time
       required:
-        - amount
-        - paymentType
-        - transactionDate
+      - amount
+      - paymentType
+      - transactionDate
+    MyRevisionEntity:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        timestamp:
+          type: integer
+          format: int64
+        username:
+          type: string
+      required:
+      - id
+      - timestamp
+    Seller:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        contactInfo:
+          type: string
+        registrationDate:
+          type: string
+          format: date-time
+        transactions:
+          type: array
+          items:
+            $ref: "#/components/schemas/Transaction"
+      required:
+      - contactInfo
+      - name
+    Transaction:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        seller:
+          $ref: "#/components/schemas/Seller"
+        amount:
+          type: number
+          format: double
+        paymentType:
+          type: string
+          enum:
+          - CASH
+          - CARD
+          - TRANSFER
+        transactionDate:
+          type: string
+          format: date-time
+      required:
+      - amount
+    TripleTransactionMyRevisionEntityRevisionType:
+      type: object
+      properties:
+        first:
+          $ref: "#/components/schemas/Transaction"
+        second:
+          $ref: "#/components/schemas/MyRevisionEntity"
+        third:
+          type: string
+          enum:
+          - ADD
+          - MOD
+          - DEL
+      required:
+      - first
+      - second
+      - third
+    TripleSellerMyRevisionEntityRevisionType:
+      type: object
+      properties:
+        first:
+          $ref: "#/components/schemas/Seller"
+        second:
+          $ref: "#/components/schemas/MyRevisionEntity"
+        third:
+          type: string
+          enum:
+          - ADD
+          - MOD
+          - DEL
+      required:
+      - first
+      - second
+      - third
