@@ -8,7 +8,9 @@ import kotlin.math.max
 fun findBestPeriods(
     points: List<LocalDateTime>,
     periodType: PeriodType
-): List<Pair<LocalDateTime, LocalDateTime>>? {
+): List<Pair<LocalDateTime, LocalDateTime>> {
+    if (points.isEmpty()) return emptyList()
+
     // amountOfTransactions: [periodStart1, periodStart2, periodStart3]
     val frequenciesToPeriods = Hashtable<Int, MutableList<LocalDateTime>>()
 
@@ -43,5 +45,5 @@ fun findBestPeriods(
             break
         }
     }
-    return frequenciesToPeriods[maxCount]?.map { it to it.plus(duration) }
+    return frequenciesToPeriods[maxCount]!!.map { it to it.plus(duration) }
 }
