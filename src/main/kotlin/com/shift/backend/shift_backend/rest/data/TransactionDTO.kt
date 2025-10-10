@@ -18,7 +18,7 @@ data class TransactionDTO(
     val paymentType: PaymentType? = null,
 
     @field:NotNull(message = "Transaction registration date must be set")
-    val transactionDate: LocalDateTime = LocalDateTime.now()
+    val transactionDate: LocalDateTime? = null
 ) {
     companion object {
         fun fromTransaction(transaction: Transaction) = TransactionDTO(

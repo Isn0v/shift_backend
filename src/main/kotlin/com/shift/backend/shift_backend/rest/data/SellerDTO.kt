@@ -17,7 +17,7 @@ data class SellerDTO(
 
     // we allow to set future dates, which means registrationDate >= date.now()
     @field:NotNull(message = "Seller registration date must be set")
-    val registrationDate: LocalDateTime = LocalDateTime.now()
+    val registrationDate: LocalDateTime? = null
 ) {
     companion object {
         fun fromSeller(seller: Seller) = SellerDTO(
