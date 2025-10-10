@@ -206,6 +206,56 @@ This operation does not require authentication
 This operation does not require authentication
 </aside>
 
+## findBestTransactionPeriodsForSellerById
+
+<a id="opIdfindBestTransactionPeriodsForSellerById"></a>
+
+`GET /api/sellers/{id}/best-transaction-period`
+
+*Get the best transaction Periods for Seller*
+
+Get the best periods for Seller specified by id where his number of transactions reaches the highest amount. Works with only PeriodType enum values
+
+<h3 id="findbesttransactionperiodsforsellerbyid-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|id|path|integer(int64)|true|none|
+|period|query|string|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|period|DAY|
+|period|MONTH|
+|period|QUARTER|
+|period|YEAR|
+
+> Example responses
+
+> 200 Response
+
+<h3 id="findbesttransactionperiodsforsellerbyid-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+
+<h3 id="findbesttransactionperiodsforsellerbyid-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[[PairLocalDateTimeLocalDateTime](#schemapairlocaldatetimelocaldatetime)]|false|none|none|
+|» first|string(date-time)|true|none|none|
+|» second|string(date-time)|true|none|none|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
 ## findSellersByTransactionSumLessThanForPeriod
 
 <a id="opIdfindSellersByTransactionSumLessThanForPeriod"></a>
@@ -939,6 +989,28 @@ This operation does not require authentication
 |paymentType|CASH|
 |paymentType|CARD|
 |paymentType|TRANSFER|
+
+<h2 id="tocS_PairLocalDateTimeLocalDateTime">PairLocalDateTimeLocalDateTime</h2>
+<!-- backwards compatibility -->
+<a id="schemapairlocaldatetimelocaldatetime"></a>
+<a id="schema_PairLocalDateTimeLocalDateTime"></a>
+<a id="tocSpairlocaldatetimelocaldatetime"></a>
+<a id="tocspairlocaldatetimelocaldatetime"></a>
+
+```json
+{
+  "first": "2019-08-24T14:15:22Z",
+  "second": "2019-08-24T14:15:22Z"
+}
+
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|first|string(date-time)|true|none|none|
+|second|string(date-time)|true|none|none|
 
 <h2 id="tocS_MyRevisionEntity">MyRevisionEntity</h2>
 <!-- backwards compatibility -->

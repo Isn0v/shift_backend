@@ -189,6 +189,41 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/TransactionDTO"
+  /api/sellers/{id}/best-transaction-period:
+    get:
+      tags:
+      - seller
+      summary: Get the best transaction Periods for Seller
+      description: Get the best periods for Seller specified by id where his number
+        of transactions reaches the highest amount. Works with only PeriodType enum
+        values
+      operationId: findBestTransactionPeriodsForSellerById
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: period
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - DAY
+          - MONTH
+          - QUARTER
+          - YEAR
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PairLocalDateTimeLocalDateTime"
   /api/sellers/transactions-summary:
     get:
       tags:
@@ -498,6 +533,18 @@ components:
       - amount
       - paymentType
       - transactionDate
+    PairLocalDateTimeLocalDateTime:
+      type: object
+      properties:
+        first:
+          type: string
+          format: date-time
+        second:
+          type: string
+          format: date-time
+      required:
+      - first
+      - second
     MyRevisionEntity:
       type: object
       properties:
